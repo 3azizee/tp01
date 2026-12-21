@@ -8,11 +8,11 @@
 <body>
 
   <table border="1">
-    <!-- ERREUR 2 : le <caption> doit être le premier enfant de <table>, avant <thead>. -->
+   
     <caption>Récolte 2026</caption>
 
     <thead>
-      <!-- ERREUR 1 : les cellules d'en-tête étaient des <td>. Il faut <th scope="col">. -->
+     
       <tr>
         <th scope="col">Culture</th>
         <th scope="col">Parcelle</th>
@@ -21,24 +21,20 @@
     </thead>
 
     <tbody>
-      <!-- ERREUR 3 : "Olive" est un en-tête de LIGNE : scope="row" (et non "col"). -->
+      
       <tr><th scope="row">Olive</th><td>P1</td><td>12</td></tr>
 
-      <!-- ERREUR 4 : rowspan="3" était faux, Datte avait 2 parcelles (rowspan="2").
-           Avec la nouvelle parcelle P5, il en faut 3 : rowspan="3". -->
+
       <tr><th scope="row" rowspan="3">Datte</th><td>P2</td><td>8</td></tr>
       <tr><td>P3</td><td>5</td></tr>
       <tr><td>P5</td><td>N</td></tr>
 
-      <!-- ERREUR 5 : il y avait un <td></td> vide en trop (4 cellules au lieu de 3). -->
+
       <tr><th scope="row">Argan</th><td>P4</td><td>3</td></tr>
     </tbody>
 
     <tfoot>
-      <!-- ERREUR 6 : colspan="3" était faux. "Total" occupe 2 colonnes (colspan="2"),
-           la 3e colonne contient la valeur du total. -->
-      <!-- ERREUR 7 : le total était faux. 12 + 8 + 5 + 3 = 28 (et non 26).
-           Avec P5 : 28 + N. -->
+     
       <tr><th scope="row" colspan="2">Total</th><td>28 + N</td></tr>
     </tfoot>
   </table>

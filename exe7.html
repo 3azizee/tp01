@@ -7,19 +7,7 @@
 </head>
 <body>
 
-  <!--
-    Justification de la méthode choisie : method="post" (et non "get").
-    - Le formulaire contient des données personnelles (nom, téléphone, email).
-      Avec "get", elles apparaîtraient dans l'adresse (URL) : visibles dans
-      l'historique, les favoris et les journaux du serveur. Avec "post", elles
-      sont envoyées dans le corps de la requête, donc "personne ne voit les
-      coordonnées dans l'adresse".
-    - Le formulaire envoie des photos (fichiers) et une longue description :
-      "get" ne peut pas envoyer de fichiers et l'URL a une taille limitée.
-      "post" avec enctype="multipart/form-data" est obligatoire.
-    - Il s'agit d'une action qui crée une déclaration sur le serveur,
-      pas d'une simple recherche : c'est le rôle de "post".
-  -->
+  
 
   <h1>Déclarer une panne de tracteur</h1>
 
@@ -82,7 +70,7 @@
         </p>
       </fieldset>
 
-      <!-- Plusieurs choix possibles : cases à cocher -->
+     
       <fieldset>
         <legend>Voyants allumés (plusieurs possibles) :</legend>
         <p>
@@ -99,7 +87,7 @@
         </p>
       </fieldset>
 
-      <!-- 4 choix, aucun au départ : option vide désactivée et sélectionnée -->
+
       <p>
         <label for="region">Région :</label>
         <select id="region" name="region" required>
@@ -130,7 +118,7 @@
       </p>
     </fieldset>
 
-    <!-- Référence SAT-N : envoyée à l'atelier, invisible pour l'agriculteur -->
+   
     <input type="hidden" name="reference" value="SAT-N">
 
     <p>
