@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Déclaration de panne de tracteur</title>
+</head>
+<body>
+
+  <!--
+    Justification de la méthode choisie : method="post" (et non "get").
+    - Le formulaire contient des données personnelles (nom, téléphone, email).
+      Avec "get", elles apparaîtraient dans l'adresse (URL) : visibles dans
+      l'historique, les favoris et les journaux du serveur. Avec "post", elles
+      sont envoyées dans le corps de la requête, donc "personne ne voit les
+      coordonnées dans l'adresse".
+    - Le formulaire envoie des photos (fichiers) et une longue description :
+      "get" ne peut pas envoyer de fichiers et l'URL a une taille limitée.
+      "post" avec enctype="multipart/form-data" est obligatoire.
+    - Il s'agit d'une action qui crée une déclaration sur le serveur,
+      pas d'une simple recherche : c'est le rôle de "post".
+  -->
+
+  <h1>Déclarer une panne de tracteur</h1>
+
+  <form action="panne.php" method="post" enctype="multipart/form-data">
+
+    <fieldset>
+      <legend>Coordonnées de l'agriculteur</legend>
+
+      <p>
+        <label for="nom">Nom :</label>
+        <input type="text" id="nom" name="nom" required
+               placeholder="Ex : Ahmed Benali" title="Entrez votre nom complet">
+      </p>
+
+      <p>
+        <label for="tel">Téléphone (06 ou 07) :</label>
+        <input type="tel" id="tel" name="telephone" required
+               pattern="0[67][0-9]{8}" maxlength="10"
+               placeholder="0612345678"
+               title="10 chiffres, commençant par 06 ou 07">
+      </p>
+
+      <p>
+        <label for="email">Email :</label>
+        <input type="email" id="email" name="email" required
+               placeholder="nom@exemple.ma">
+      </p>
+    </fieldset>
+
+    <fieldset>
+      <legend>Tracteur et panne</legend>
+
+      <p>
+        <label for="code">Code du tracteur (NOM3-N) :</label>
+        <input type="text" id="code" name="code_tracteur" required
+               pattern="[A-Za-z]+-[0-9]+"
+               placeholder="NOM3-1"
+               title="Format : lettres, un tiret, puis un nombre (ex : NOM3-1)">
+      </p>
+
+      <p>
+        <label for="date-panne">Date et heure de la panne :</label>
+        <input type="datetime-local" id="date-panne" name="date_panne" required>
+      </p>
+
+      <!-- Un seul choix : boutons radio -->
+      <fieldset>
+        <legend>Type de panne (une seule) :</legend>
+        <p>
+          <input type="radio" id="moteur" name="type_panne" value="moteur" required>
+          <label for="moteur">Moteur</label>
+        </p>
+        <p>
+          <input type="radio" id="gps" name="type_panne" value="gps">
+          <label for="gps">GPS</label>
+        </p>
+        <p>
+          <input type="radio" id="hydraulique" name="type_panne" value="hydraulique">
+          <label for="hydraulique">Hydraulique</label>
+        </p>
+      </fieldset>
+
+      <!-- Plusieurs choix possibles : cases à cocher -->
+      <fieldset>
+        <legend>Voyants allumés (plusieurs possibles) :</legend>
+        <p>
+          <input type="checkbox" id="huile" name="voyants[]" value="huile">
+          <label for="huile">Huile</label>
+        </p>
+        <p>
+          <input type="checkbox" id="batterie" name="voyants[]" value="batterie">
+          <label for="batterie">Batterie</label>
+        </p>
+        <p>
+          <input type="checkbox" id="signal" name="voyants[]" value="signal">
+          <label for="signal">Signal</label>
+        </p>
+      </fieldset>
+
+      <!-- 4 choix, aucun au départ : option vide désactivée et sélectionnée -->
+      <p>
+        <label for="region">Région :</label>
+        <select id="region" name="region" required>
+          <option value="" selected disabled>-- Choisissez une région --</option>
+          <option value="souss-massa">Souss-Massa</option>
+          <option value="guelmim-oued-noun">Guelmim-Oued Noun</option>
+          <option value="marrakech-safi">Marrakech-Safi</option>
+          <option value="draa-tafilalet">Drâa-Tafilalet</option>
+        </select>
+      </p>
+
+      <p>
+        <label for="urgence">Urgence (1 = faible, 5 = très urgent) :</label>
+        <input type="number" id="urgence" name="urgence" min="1" max="5" step="1" required
+               title="Entrez un nombre entier de 1 à 5">
+      </p>
+
+      <p>
+        <label for="photos">Photos de la panne :</label>
+        <input type="file" id="photos" name="photos[]" accept="image/*" multiple>
+      </p>
+
+      <p>
+        <label for="description">Description (au moins 20 + N caractères) :</label><br>
+        <textarea id="description" name="description" rows="6" cols="50" required
+                  minlength="20"
+                  placeholder="Décrivez la panne le plus précisément possible..."></textarea>
+      </p>
+    </fieldset>
+
+    <!-- Référence SAT-N : envoyée à l'atelier, invisible pour l'agriculteur -->
+    <input type="hidden" name="reference" value="SAT-N">
+
+    <p>
+      <button type="submit">Envoyer</button>
+      <button type="reset">Effacer</button>
+    </p>
+
+  </form>
+
+</body>
+</html>

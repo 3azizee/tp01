@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AgriOrbit forme des techniciens qui utilisent les satellites pour l'agriculture.">
+  <meta name="author" content="NOM3">
+  <meta name="keywords" content="agriculture, satellite, drone, formation, stages">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <title>AgriOrbit - Formation agriculture et satellites</title>
+</head>
+<body id="haut">
+
+  <header>
+    <a href="index.html">
+      <img src="logo.png" alt="Logo AgriOrbit, retour à l'accueil">
+    </a>
+    <h1>AgriOrbit</h1>
+
+    <nav aria-label="Menu principal">
+      <ul>
+        <li><a href="ex1_structure.html">Exercice 1</a></li>
+        <li><a href="ex2_semantique.html">Exercice 2</a></li>
+        <li><a href="ex3_titres.html">Exercice 3</a></li>
+        <li><a href="ex4_liens.html">Exercice 4</a></li>
+        <li><a href="ex5_planning.html">Exercice 5</a></li>
+        <li><a href="ex6_recolte.html">Exercice 6</a></li>
+        <li><a href="ex7_formulaire.html">Exercice 7</a></li>
+        <li><a href="#stages">Stages</a></li>
+        <li><a href="#tableau">Tarifs</a></li>
+        <li><a href="#preinscription">Inscription</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <section id="stages">
+      <h2>Nos stages</h2>
+
+      <article>
+        <h3>Stage Drone</h3>
+        <figure>
+          <img src="drone.jpg" alt="Drone survolant un champ cultivé">
+          <figcaption>Un drone cartographie une parcelle.</figcaption>
+        </figure>
+        <p>Apprenez à piloter un drone pour surveiller les cultures.</p>
+      </article>
+
+      <article>
+        <h3>Stage Serre</h3>
+        <figure>
+          <img src="serre.jpg" alt="Intérieur d'une serre avec des plants verts">
+          <figcaption>Une serre équipée de capteurs.</figcaption>
+        </figure>
+        <p>Découvrez la culture sous serre et le contrôle du climat.</p>
+      </article>
+
+      <article>
+        <h3>Stage Satellite</h3>
+        <figure>
+          <img src="satellite.jpg" alt="Satellite en orbite autour de la Terre">
+          <figcaption>Un satellite d'observation de la Terre.</figcaption>
+        </figure>
+        <p>Utilisez les images satellites pour guider vos tracteurs.</p>
+      </article>
+    </section>
+
+    <section id="tableau">
+      <h2>Durées, places et prix</h2>
+      <table border="1">
+        <caption>Les trois stages d'AgriOrbit (chaque stage : 10 + N places)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Stage</th>
+            <th scope="col">Durée</th>
+            <th scope="col">Places</th>
+            <th scope="col">Prix</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Drone</th>
+            <td>2 jours</td>
+            <td rowspan="3">10 + N</td>
+            <td>1 500 DH</td>
+          </tr>
+          <tr>
+            <th scope="row">Serre</th>
+            <td>3 jours</td>
+            <td>2 000 DH</td>
+          </tr>
+          <tr>
+            <th scope="row">Satellite</th>
+            <td>5 jours</td>
+            <td>3 000 DH</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="preinscription">
+      <h2>Préinscription</h2>
+      <form action="inscription.php" method="post">
+        <p>
+          <label for="nom">Nom :</label>
+          <input type="text" id="nom" name="nom" required>
+        </p>
+        <p>
+          <label for="email">Email :</label>
+          <input type="email" id="email" name="email" required>
+        </p>
+        <p>
+          <label for="stage">Stage choisi :</label>
+          <select id="stage" name="stage" required>
+            <option value="" selected disabled>-- Choisissez un stage --</option>
+            <option value="drone">Drone</option>
+            <option value="serre">Serre</option>
+            <option value="satellite">Satellite</option>
+          </select>
+        </p>
+        <p>
+          <button type="submit">Envoyer</button>
+        </p>
+      </form>
+    </section>
+
+  </main>
+
+  <aside>
+    <h2>Le saviez-vous ?</h2>
+    <p>Un satellite peut mesurer l'humidité du sol depuis l'espace.</p>
+  </aside>
+
+  <footer>
+    <address>
+      AgriOrbit, avenue des Étoiles, Guelmim.
+      <a href="mailto:contact@agriorbit.ma">contact@agriorbit.ma</a>
+    </address>
+    <p>Page mise à jour le <time datetime="2026-12-21">21 décembre 2026</time></p>
+    <p><a href="#haut">Retour en haut</a></p>
+  </footer>
+
+</body>
+</html>

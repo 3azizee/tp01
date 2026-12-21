@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contrôle du barrage N</title>
+</head>
+<body>
+
+  <!--
+    Différence entre <head>, <header> et <h1> :
+    - <head> : zone invisible de la page. Elle contient les informations
+      techniques (title, meta, link). Rien de ce qu'elle contient ne
+      s'affiche dans la page elle-même.
+    - <header> : zone visible, l'en-tête d'une page ou d'un article.
+      Elle regroupe le titre, le sommaire, l'auteur, etc.
+    - <h1> : le titre principal du contenu. C'est un seul titre, placé
+      souvent à l'intérieur du <header>.
+  -->
+
+  <article>
+
+    <header>
+      <h1>Contrôle du barrage N</h1>
+
+      <nav aria-label="Sommaire">
+        <h2>Sommaire</h2>
+        <ul>
+          <li><a href="#introduction">Introduction</a></li>
+          <li>
+            <a href="#mesures">Mesures</a>
+            <ul>
+              <li><a href="#fissures">Fissures</a></li>
+              <li><a href="#vibrations">Vibrations</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="#materiel">Matériel</a>
+            <ul>
+              <li><a href="#drone">Drone</a></li>
+              <li><a href="#capteurs">Capteurs</a></li>
+            </ul>
+          </li>
+          <li><a href="#conclusion">Conclusion</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <section id="introduction">
+      <h2>Introduction</h2>
+      <p>Le barrage surveille l'eau de toute la région.</p>
+    </section>
+
+    <section id="mesures">
+      <h2>Mesures</h2>
+
+      <section id="fissures">
+        <h3>Fissures</h3>
+        <p>Deux fissures de 3 mm ont été relevées.</p>
+      </section>
+
+      <section id="vibrations">
+        <h3>Vibrations</h3>
+        <p>Elles restent normales.</p>
+      </section>
+    </section>
+
+    <section id="materiel">
+      <h2>Matériel</h2>
+
+      <section id="drone">
+        <h3>Drone</h3>
+        <p>Il photographie la paroi.</p>
+      </section>
+
+      <section id="capteurs">
+        <h3>Capteurs</h3>
+        <p>Douze capteurs sont installés.</p>
+      </section>
+    </section>
+
+    <section id="conclusion">
+      <h2>Conclusion</h2>
+      <p>Une nouvelle visite est prévue dans 30 jours.</p>
+    </section>
+
+    <footer>
+      <p>
+        Rédigé par NOM3, le
+        <time datetime="2026-12-21">21 décembre 2026</time>
+      </p>
+    </footer>
+
+  </article>
+
+</body>
+</html>
